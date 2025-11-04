@@ -1,65 +1,58 @@
-import Image from "next/image";
+// src/app/page.tsx
+import React from "react";
+import Head from "next/head";
+
+export const metadata = {
+  title: "Flowbot-AI",
+  description: "Automate repetitive tasks and send daily AI summaries to your team.",
+};
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Head>
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+      </Head>
+
+      <main className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-indigo-900 via-purple-800 to-blue-700 text-white text-center p-8">
+        <div className="max-w-3xl">
+          <h1 className="text-5xl font-extrabold mb-4">⚡ Flowbot-AI</h1>
+          <p className="text-xl mb-8">
+            Automate repetitive tasks and boost productivity with the power of AI.
+            Daily summaries, smart reminders, and team updates — all in one place.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="#get-started"
+              className="px-6 py-3 bg-white text-indigo-700 font-semibold rounded-2xl shadow-lg hover:scale-105 transition-transform"
+            >
+              Get Started
+            </a>
+
+            <a
+              href="#learn-more"
+              className="px-6 py-3 border border-white/30 text-white rounded-2xl hover:bg-white/5 transition-colors"
+            >
+              Learn More
+            </a>
+          </div>
+
+          <div className="mt-12 text-left bg-white/5 p-6 rounded-2xl shadow-inner">
+            <h2 className="text-2xl font-semibold mb-2">What this MVP does</h2>
+            <ul className="list-disc ml-6 space-y-1">
+              <li>Connects to your team apps (Slack / Notion / Email).</li>
+              <li>Summarizes daily activity into a single clean update.</li>
+              <li>Sends the summary automatically to your Slack channel.</li>
+            </ul>
+          </div>
+
+          <footer className="mt-8 text-sm text-white/70">
+            Built for founders — deploys in minutes. © Flowbot-AI
+          </footer>
         </div>
       </main>
-    </div>
+    </>
   );
 }
